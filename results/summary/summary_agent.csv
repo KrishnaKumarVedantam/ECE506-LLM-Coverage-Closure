@@ -1,0 +1,2 @@
+trials,trials_at_100pct,iterations_min,iterations_mean,iterations_max,wclk_cycles_min,wclk_cycles_mean,wclk_cycles_median,wclk_cycles_max,cost_usd_total,cost_usd_mean,cost_usd_min,cost_usd_max,wall_s_mean,failed_directed_sims,directed_sims
+10,10,3,4.5,8,1311,2154,1920,3556,2.35,0.235,0.097,0.531,128.5,26,36
