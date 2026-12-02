@@ -36,6 +36,10 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import yaml, subprocess, ast, re, shutil, time, anthropic
+try:                                   # ECE 506: per-run logging (cycles, tokens, cost)
+    from runlog import RunLog, parse_sim_time_ns
+except ImportError:
+    from agent.runlog import RunLog, parse_sim_time_ns
 from pathlib import Path
 
 
@@ -796,6 +800,8 @@ def main():
     prev_sim_errors = None
     prev_not_hit = []
     history = []
+    rl = RunLog(os.path.join(str(cfg['design_root']), "results", "agent"))
+    rl.mark_iteration(0, base_pct)
 
     print()
     print("=" * 55)
@@ -876,6 +882,7 @@ def main():
                 continue
 
             usage = resp.usage
+            rl.add_usage(usage)
             cache_read = getattr(usage, 'cache_read_input_tokens', 0)
             logger.info(
                 f"[{iter_label}][API] stop_reason={resp.stop_reason} "
@@ -893,6 +900,7 @@ def main():
                 )
                 if resp2 is not None:
                     u2 = resp2.usage
+                    rl.add_usage(u2)
                     logger.info(
                         f"[{iter_label}][API-RETRY] stop_reason={resp2.stop_reason} "
                         f"input={u2.input_tokens} output={u2.output_tokens} "
@@ -926,6 +934,7 @@ def main():
             shutil.copy(str(cfg['yml_cov']), bak)
         t0 = time.time()
         ok, elapsed, raw_stderr = run_sim("tb.test_directed", cfg)
+        rl.add_sim("directed", ok, raw_stderr)
         logger.info(f"[{iter_label}][SIM-RUN] ok={ok}, elapsed={elapsed:.1f}s")
         prev_sim_errors = extract_sim_errors(raw_stderr, str(cfg['directed_test']))
         if not ok:
@@ -959,6 +968,7 @@ def main():
             )
         merged_bins, attribution = merge_coverage(base_bins, accumulated_directed_bins)
         new_merged_pct = coverage_pct(merged_bins)
+        rl.mark_iteration(i + 1, new_merged_pct)
         save_merged(base_bins, accumulated_directed_bins, cfg)
         shutil.copy(str(cfg['yml_cov']),
                     str(cfg['iter_path'] / f"iteration_{i+1}.yml"))
@@ -976,7 +986,8 @@ def main():
 
         # ── Run scoreboard test ──
         print(f"  Running scoreboard test...")
-        sb_ok, _, _ = run_sim(cfg["scoreboard_module"], cfg)
+        sb_ok, _, sb_text = run_sim(cfg["scoreboard_module"], cfg)
+        rl.add_sim("scoreboard", sb_ok, sb_text)
         if not sb_ok:
             print("  ALERT: scoreboard test failed")
 
@@ -987,6 +998,10 @@ def main():
     final_pct = coverage_pct(final_merged)
     final_sb  = parse_scoreboard(cfg['yml_sb'])
     final_comp = compute_comparison(final_merged, final_sb)
+    try:
+        rl.finish(final_pct, len(history), base_pct)
+    except Exception as e:
+        print(f"  runlog: could not write run log ({e})")
 
     print()
     print("=" * 55)

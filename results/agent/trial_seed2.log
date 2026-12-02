@@ -1,0 +1,161 @@
+[SETUP][RTL-LOAD] 5302 chars, 7 file(s)
+  Saved coverage_base.yml from tb.tb_fifo results
+
+=======================================================
+AMBU-CovAgent — async_fifo
+Base coverage (tb.tb_fifo): 91.7%
+Target: 98% (merged) AND no DATA FAIL
+=======================================================
+[ITER-1][STATUS] merged=91.7%, not_hit=3, data_fail=0, agent_bins=0
+
+[Iter 1/8] Base=91.7% | Merged=91.7% | Agent added=0 bins | DATA FAIL=0 | NOT HIT=3
+  ○ NOT HIT:   cx_full_empty[(1,1)]
+  ○ NOT HIT:   cx_rrst_ren[(0,1)]
+  ○ NOT HIT:   cx_wrst_wen[(0,1)]
+[ITER-1][PORT-EXTRACT] 19 ports found
+[ITER-1][PROMPT-BUILD] ~2580 tokens, 3 unhit bins
+  Calling Claude API...
+HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+[ITER-1][API] stop_reason=end_turn input=4041 output=3428 cache_read=1777
+  Added missing coverage export line
+  Running directed test...
+  Sim stderr: 1/site-packages/cocotb_tools/makefiles/simulators/Makefile.verilator:68: Using MODULE is deprecated, please use COCOTB_TEST_MODULES instead.
+make[1]: *** [results.xml] Error 1
+make: *** [sim] Error 2
+
+[ITER-1][SIM-RUN] ok=False, elapsed=0.8s
+  Directed test failed (0.8s)
+[ITER-1][FEEDBACK] sim errors queued for next iter: CRASH LINE 116: dut.w_rst_n.value = 0
+raise RuntimeError("Attempting settings a 
+  coverage.yml restored from backup
+[ITER-2][STATUS] merged=91.7%, not_hit=3, data_fail=0, agent_bins=0
+
+[Iter 2/8] Base=91.7% | Merged=91.7% | Agent added=0 bins | DATA FAIL=0 | NOT HIT=3
+  ○ NOT HIT:   cx_full_empty[(1,1)]
+  ○ NOT HIT:   cx_rrst_ren[(0,1)]
+  ○ NOT HIT:   cx_wrst_wen[(0,1)]
+  ✗ Still zero: ['cx_full_empty[(1,1)]', 'cx_rrst_ren[(0,1)]', 'cx_wrst_wen[(0,1)]']
+[ITER-2][PORT-EXTRACT] 19 ports found
+[ITER-2][PROMPT-BUILD] ~2925 tokens, 3 unhit bins
+[ITER-2][FEEDBACK] sim errors → API: CRASH LINE 116: dut.w_rst_n.value = 0
+raise RuntimeError("Attempting settings a 
+  Calling Claude API...
+HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+[ITER-2][API] stop_reason=end_turn input=8015 output=2794 cache_read=1777
+  Running directed test...
+  Sim stderr: 1/site-packages/cocotb_tools/makefiles/simulators/Makefile.verilator:68: Using MODULE is deprecated, please use COCOTB_TEST_MODULES instead.
+make[1]: *** [results.xml] Error 1
+make: *** [sim] Error 2
+
+[ITER-2][SIM-RUN] ok=False, elapsed=0.8s
+  Directed test failed (0.8s)
+[ITER-2][FEEDBACK] sim errors queued for next iter: CRASH LINE 204: dut.r_en.value = 1
+raise RuntimeError("Attempting settings a val
+  coverage.yml restored from backup
+[ITER-3][STATUS] merged=91.7%, not_hit=3, data_fail=0, agent_bins=0
+
+[Iter 3/8] Base=91.7% | Merged=91.7% | Agent added=0 bins | DATA FAIL=0 | NOT HIT=3
+  ○ NOT HIT:   cx_full_empty[(1,1)]
+  ○ NOT HIT:   cx_rrst_ren[(0,1)]
+  ○ NOT HIT:   cx_wrst_wen[(0,1)]
+  ✗ Still zero: ['cx_full_empty[(1,1)]', 'cx_rrst_ren[(0,1)]', 'cx_wrst_wen[(0,1)]']
+[ITER-3][PORT-EXTRACT] 19 ports found
+[ITER-3][PROMPT-BUILD] ~2995 tokens, 3 unhit bins
+[ITER-3][FEEDBACK] sim errors → API: CRASH LINE 204: dut.r_en.value = 1
+raise RuntimeError("Attempting settings a val
+  Calling Claude API...
+HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+[ITER-3][API] stop_reason=end_turn input=7512 output=2766 cache_read=1777
+  Running directed test...
+  Sim stderr: 1/site-packages/cocotb_tools/makefiles/simulators/Makefile.verilator:68: Using MODULE is deprecated, please use COCOTB_TEST_MODULES instead.
+make[1]: *** [results.xml] Error 1
+make: *** [sim] Error 2
+
+[ITER-3][SIM-RUN] ok=False, elapsed=0.8s
+  Directed test failed (0.8s)
+[ITER-3][FEEDBACK] sim errors queued for next iter: CRASH LINE 197: dut.r_en.value = 1
+raise RuntimeError("Attempting settings a val
+  coverage.yml restored from backup
+[ITER-4][STATUS] merged=91.7%, not_hit=3, data_fail=0, agent_bins=0
+
+[Iter 4/8] Base=91.7% | Merged=91.7% | Agent added=0 bins | DATA FAIL=0 | NOT HIT=3
+  ○ NOT HIT:   cx_full_empty[(1,1)]
+  ○ NOT HIT:   cx_rrst_ren[(0,1)]
+  ○ NOT HIT:   cx_wrst_wen[(0,1)]
+  ✗ Still zero: ['cx_full_empty[(1,1)]', 'cx_rrst_ren[(0,1)]', 'cx_wrst_wen[(0,1)]']
+[ITER-4][PORT-EXTRACT] 19 ports found
+[ITER-4][PROMPT-BUILD] ~3066 tokens, 3 unhit bins
+[ITER-4][FEEDBACK] sim errors → API: CRASH LINE 197: dut.r_en.value = 1
+raise RuntimeError("Attempting settings a val
+  Calling Claude API...
+HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+[ITER-4][API] stop_reason=end_turn input=7576 output=3001 cache_read=1777
+  Running directed test...
+[ITER-4][SIM-RUN] ok=True, elapsed=0.8s
+[ITER-4][COV-CHECK] yml_updated=True
+[ITER-4][MERGE] 91.7% → 100.0% (Δ+8.3%)
+  Coverage: base=91.7% | merged=91.7% → 100.0% (Δ+8.3%)
+  Running scoreboard test...
+[ITER-5][STATUS] merged=100.0%, not_hit=0, data_fail=0, agent_bins=35
+
+[Iter 5/8] Base=91.7% | Merged=100.0% | Agent added=35 bins | DATA FAIL=0 | NOT HIT=0
+  ✓ Newly hit: ['cx_full_empty[(1,1)]', 'cx_rrst_ren[(0,1)]', 'cx_wrst_wen[(0,1)]']
+  ✓ TARGET REACHED: 100.0% — no data failures
+  runlog: wrote seed2 to /Users/krishna/ECE506/results/agent/agent_runs.csv (cost $0.263, 2215 wclk cycles)
+
+=======================================================
+FINAL REPORT
+=======================================================
+Design:                    async_fifo
+Base coverage (tb.tb_fifo): 91.7%
+Merged coverage (total):   100.0%
+Agent contribution:        +8.3%
+Data failures:             0
+Not hit bins:              0
+Verified bins:             9
+Iterations used:           5
+History (merged%):         ['92%', '92%', '92%', '92%', '100%']
+
+COVERAGE ATTRIBUTION (Option C):
+
+  BIN                                      BASE  AGENT  TOTAL  SOURCE
+  -------------------------------------- ------ ------ ------  ------
+  cp_empty[0]                               928    330   1258  BOTH
+  cp_empty[1]                                13     69     82  BOTH
+  cp_full[0]                                934    319   1253  BOTH
+  cp_full[1]                                  7     80     87  BOTH
+  cp_half_empty[0]                          939    399   1338  BOTH
+  cp_half_empty[1]                            2      0      2  BASE
+  cp_half_full[0]                           850    398   1248  BOTH
+  cp_half_full[1]                            91      1     92  BOTH
+  cp_ren[0]                                 398    363    761  BOTH
+  cp_ren[1]                                 543     36    579  BOTH
+  cp_rrst[0]                                  2     37     39  BOTH
+  cp_rrst[1]                                939    362   1301  BOTH
+  cp_wen[0]                                 524     73    597  BOTH
+  cp_wen[1]                                 417    326    743  BOTH
+  cp_wrst[0]                                  2     17     19  BOTH
+  cp_wrst[1]                                939    382   1321  BOTH
+  cx_empty_ren[(0,0)]                       388    310    698  BOTH
+  cx_empty_ren[(0,1)]                       540     20    560  BOTH
+  cx_empty_ren[(1,0)]                        10     53     63  BOTH
+  cx_empty_ren[(1,1)]                         3     16     19  BOTH
+  cx_full_empty[(0,0)]                      921    280   1201  BOTH
+  cx_full_empty[(0,1)]                       13     39     52  BOTH
+  cx_full_empty[(1,0)]                        7     50     57  BOTH
+  cx_full_empty[(1,1)]                        0     30     30  AGENT
+  cx_full_wen[(0,0)]                        519     37    556  BOTH
+  cx_full_wen[(0,1)]                        415    282    697  BOTH
+  cx_full_wen[(1,0)]                          5     36     41  BOTH
+  cx_full_wen[(1,1)]                          2     44     46  BOTH
+  cx_rrst_ren[(0,0)]                          2     21     23  BOTH
+  cx_rrst_ren[(0,1)]                          0     16     16  AGENT
+  cx_rrst_ren[(1,0)]                        396    342    738  BOTH
+  cx_rrst_ren[(1,1)]                        543     20    563  BOTH
+  cx_wrst_wen[(0,0)]                          2      1      3  BOTH
+  cx_wrst_wen[(0,1)]                          0     16     16  AGENT
+  cx_wrst_wen[(1,0)]                        522     72    594  BOTH
+  cx_wrst_wen[(1,1)]                        417    310    727  BOTH
+
+  Summary: BASE=1  AGENT=3  BOTH=32
+  Graph: /Users/krishna/ECE506/coverage_reports/coverage_graph.png

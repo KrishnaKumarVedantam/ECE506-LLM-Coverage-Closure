@@ -1,0 +1,228 @@
+[SETUP][RTL-LOAD] 5302 chars, 7 file(s)
+  Saved coverage_base.yml from tb.tb_fifo results
+
+=======================================================
+AMBU-CovAgent — async_fifo
+Base coverage (tb.tb_fifo): 91.7%
+Target: 98% (merged) AND no DATA FAIL
+=======================================================
+[ITER-1][STATUS] merged=91.7%, not_hit=3, data_fail=0, agent_bins=0
+
+[Iter 1/8] Base=91.7% | Merged=91.7% | Agent added=0 bins | DATA FAIL=0 | NOT HIT=3
+  ○ NOT HIT:   cx_full_empty[(1,1)]
+  ○ NOT HIT:   cx_rrst_ren[(0,1)]
+  ○ NOT HIT:   cx_wrst_wen[(0,1)]
+[ITER-1][PORT-EXTRACT] 19 ports found
+[ITER-1][PROMPT-BUILD] ~2580 tokens, 3 unhit bins
+  Calling Claude API...
+HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+[ITER-1][API] stop_reason=end_turn input=4041 output=3364 cache_read=1777
+  Running directed test...
+  Sim stderr: 1/site-packages/cocotb_tools/makefiles/simulators/Makefile.verilator:68: Using MODULE is deprecated, please use COCOTB_TEST_MODULES instead.
+make[1]: *** [results.xml] Error 1
+make: *** [sim] Error 2
+
+[ITER-1][SIM-RUN] ok=False, elapsed=0.7s
+  Directed test failed (0.7s)
+[ITER-1][FEEDBACK] sim errors queued for next iter: CRASH LINE 128: dut.w_en.value = 1
+raise RuntimeError("Attempting settings a val
+  coverage.yml restored from backup
+[ITER-2][STATUS] merged=91.7%, not_hit=3, data_fail=0, agent_bins=0
+
+[Iter 2/8] Base=91.7% | Merged=91.7% | Agent added=0 bins | DATA FAIL=0 | NOT HIT=3
+  ○ NOT HIT:   cx_full_empty[(1,1)]
+  ○ NOT HIT:   cx_rrst_ren[(0,1)]
+  ○ NOT HIT:   cx_wrst_wen[(0,1)]
+  ✗ Still zero: ['cx_full_empty[(1,1)]', 'cx_rrst_ren[(0,1)]', 'cx_wrst_wen[(0,1)]']
+[ITER-2][PORT-EXTRACT] 19 ports found
+[ITER-2][PROMPT-BUILD] ~2925 tokens, 3 unhit bins
+[ITER-2][FEEDBACK] sim errors → API: CRASH LINE 128: dut.w_en.value = 1
+raise RuntimeError("Attempting settings a val
+  Calling Claude API...
+HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+[ITER-2][API] stop_reason=end_turn input=7975 output=2364 cache_read=1777
+  Running directed test...
+  Sim stderr: 1/site-packages/cocotb_tools/makefiles/simulators/Makefile.verilator:68: Using MODULE is deprecated, please use COCOTB_TEST_MODULES instead.
+make[1]: *** [results.xml] Error 1
+make: *** [sim] Error 2
+
+[ITER-2][SIM-RUN] ok=False, elapsed=0.7s
+  Directed test failed (0.7s)
+[ITER-2][FEEDBACK] sim errors queued for next iter: CRASH LINE 208: assert actual == expected, f'DATA FAIL: {actual} != {expected}'
+  coverage.yml restored from backup
+[ITER-3][STATUS] merged=91.7%, not_hit=3, data_fail=0, agent_bins=0
+
+[Iter 3/8] Base=91.7% | Merged=91.7% | Agent added=0 bins | DATA FAIL=0 | NOT HIT=3
+  ○ NOT HIT:   cx_full_empty[(1,1)]
+  ○ NOT HIT:   cx_rrst_ren[(0,1)]
+  ○ NOT HIT:   cx_wrst_wen[(0,1)]
+  ✗ Still zero: ['cx_full_empty[(1,1)]', 'cx_rrst_ren[(0,1)]', 'cx_wrst_wen[(0,1)]']
+[ITER-3][PORT-EXTRACT] 19 ports found
+[ITER-3][PROMPT-BUILD] ~2985 tokens, 3 unhit bins
+[ITER-3][FEEDBACK] sim errors → API: CRASH LINE 208: assert actual == expected, f'DATA FAIL: {actual} != {expected}'
+  Calling Claude API...
+HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+[ITER-3][API] stop_reason=end_turn input=7026 output=3089 cache_read=1777
+  Running directed test...
+  Sim stderr: 1/site-packages/cocotb_tools/makefiles/simulators/Makefile.verilator:68: Using MODULE is deprecated, please use COCOTB_TEST_MODULES instead.
+make[1]: *** [results.xml] Error 1
+make: *** [sim] Error 2
+
+[ITER-3][SIM-RUN] ok=False, elapsed=0.8s
+  Directed test failed (0.8s)
+[ITER-3][FEEDBACK] sim errors queued for next iter: CRASH LINE 238: await ReadOnly()
+raise RuntimeError(
+RuntimeError: Attempted ill
+  coverage.yml restored from backup
+[ITER-4][STATUS] merged=91.7%, not_hit=3, data_fail=0, agent_bins=0
+
+[Iter 4/8] Base=91.7% | Merged=91.7% | Agent added=0 bins | DATA FAIL=0 | NOT HIT=3
+  ○ NOT HIT:   cx_full_empty[(1,1)]
+  ○ NOT HIT:   cx_rrst_ren[(0,1)]
+  ○ NOT HIT:   cx_wrst_wen[(0,1)]
+  ✗ Still zero: ['cx_full_empty[(1,1)]', 'cx_rrst_ren[(0,1)]', 'cx_wrst_wen[(0,1)]']
+[ITER-4][PORT-EXTRACT] 19 ports found
+[ITER-4][PROMPT-BUILD] ~3076 tokens, 3 unhit bins
+[ITER-4][FEEDBACK] sim errors → API: CRASH LINE 238: await ReadOnly()
+raise RuntimeError(
+RuntimeError: Attempted ill
+  Calling Claude API...
+HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+[ITER-4][API] stop_reason=end_turn input=7859 output=2763 cache_read=1777
+  Running directed test...
+  Sim stderr: 1/site-packages/cocotb_tools/makefiles/simulators/Makefile.verilator:68: Using MODULE is deprecated, please use COCOTB_TEST_MODULES instead.
+make[1]: *** [results.xml] Error 1
+make: *** [sim] Error 2
+
+[ITER-4][SIM-RUN] ok=False, elapsed=0.8s
+  Directed test failed (0.8s)
+[ITER-4][FEEDBACK] sim errors queued for next iter: CRASH LINE 224: assert actual == expected, f'DATA FAIL idx=0: got {actual}, expe
+  coverage.yml restored from backup
+[ITER-5][STATUS] merged=91.7%, not_hit=3, data_fail=0, agent_bins=0
+
+[Iter 5/8] Base=91.7% | Merged=91.7% | Agent added=0 bins | DATA FAIL=0 | NOT HIT=3
+  ○ NOT HIT:   cx_full_empty[(1,1)]
+  ○ NOT HIT:   cx_rrst_ren[(0,1)]
+  ○ NOT HIT:   cx_wrst_wen[(0,1)]
+  ✗ Still zero: ['cx_full_empty[(1,1)]', 'cx_rrst_ren[(0,1)]', 'cx_wrst_wen[(0,1)]']
+[ITER-5][PORT-EXTRACT] 19 ports found
+[ITER-5][PROMPT-BUILD] ~3144 tokens, 3 unhit bins
+[ITER-5][FEEDBACK] sim errors → API: CRASH LINE 224: assert actual == expected, f'DATA FAIL idx=0: got {actual}, expe
+  Calling Claude API...
+HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+[ITER-5][API] stop_reason=end_turn input=7638 output=2935 cache_read=1777
+  Running directed test...
+  Sim stderr: 1/site-packages/cocotb_tools/makefiles/simulators/Makefile.verilator:68: Using MODULE is deprecated, please use COCOTB_TEST_MODULES instead.
+make[1]: *** [results.xml] Error 1
+make: *** [sim] Error 2
+
+[ITER-5][SIM-RUN] ok=False, elapsed=0.8s
+  Directed test failed (0.8s)
+[ITER-5][FEEDBACK] sim errors queued for next iter: CRASH LINE 234: assert actual == expected, f'DATA FAIL idx=0: got {actual}, expe
+  coverage.yml restored from backup
+[ITER-6][STATUS] merged=91.7%, not_hit=3, data_fail=0, agent_bins=0
+
+[Iter 6/8] Base=91.7% | Merged=91.7% | Agent added=0 bins | DATA FAIL=0 | NOT HIT=3
+  ○ NOT HIT:   cx_full_empty[(1,1)]
+  ○ NOT HIT:   cx_rrst_ren[(0,1)]
+  ○ NOT HIT:   cx_wrst_wen[(0,1)]
+  ✗ Still zero: ['cx_full_empty[(1,1)]', 'cx_rrst_ren[(0,1)]', 'cx_wrst_wen[(0,1)]']
+[ITER-6][PORT-EXTRACT] 19 ports found
+[ITER-6][PROMPT-BUILD] ~3212 tokens, 3 unhit bins
+[ITER-6][FEEDBACK] sim errors → API: CRASH LINE 234: assert actual == expected, f'DATA FAIL idx=0: got {actual}, expe
+  Calling Claude API...
+HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+[ITER-6][API] stop_reason=end_turn input=7898 output=2786 cache_read=1777
+  Running directed test...
+  Sim stderr: 1/site-packages/cocotb_tools/makefiles/simulators/Makefile.verilator:68: Using MODULE is deprecated, please use COCOTB_TEST_MODULES instead.
+make[1]: *** [results.xml] Error 1
+make: *** [sim] Error 2
+
+[ITER-6][SIM-RUN] ok=False, elapsed=0.8s
+  Directed test failed (0.8s)
+[ITER-6][FEEDBACK] sim errors queued for next iter: CRASH LINE 221: dut.r_en.value = 1
+raise RuntimeError("Attempting settings a val
+  coverage.yml restored from backup
+[ITER-7][STATUS] merged=91.7%, not_hit=3, data_fail=0, agent_bins=0
+
+[Iter 7/8] Base=91.7% | Merged=91.7% | Agent added=0 bins | DATA FAIL=0 | NOT HIT=3
+  ○ NOT HIT:   cx_full_empty[(1,1)]
+  ○ NOT HIT:   cx_rrst_ren[(0,1)]
+  ○ NOT HIT:   cx_wrst_wen[(0,1)]
+  ✗ Still zero: ['cx_full_empty[(1,1)]', 'cx_rrst_ren[(0,1)]', 'cx_wrst_wen[(0,1)]']
+[ITER-7][PORT-EXTRACT] 19 ports found
+[ITER-7][PROMPT-BUILD] ~3212 tokens, 3 unhit bins
+[ITER-7][FEEDBACK] sim errors → API: CRASH LINE 221: dut.r_en.value = 1
+raise RuntimeError("Attempting settings a val
+  Calling Claude API...
+HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+[ITER-7][API] stop_reason=end_turn input=7766 output=2979 cache_read=1777
+  Running directed test...
+[ITER-7][SIM-RUN] ok=True, elapsed=0.8s
+[ITER-7][COV-CHECK] yml_updated=True
+[ITER-7][MERGE] 91.7% → 100.0% (Δ+8.3%)
+  Coverage: base=91.7% | merged=91.7% → 100.0% (Δ+8.3%)
+  Running scoreboard test...
+[ITER-8][STATUS] merged=100.0%, not_hit=0, data_fail=0, agent_bins=34
+
+[Iter 8/8] Base=91.7% | Merged=100.0% | Agent added=34 bins | DATA FAIL=0 | NOT HIT=0
+  ✓ Newly hit: ['cx_full_empty[(1,1)]', 'cx_rrst_ren[(0,1)]', 'cx_wrst_wen[(0,1)]']
+  ✓ TARGET REACHED: 100.0% — no data failures
+  runlog: wrote seed4 to /Users/krishna/ECE506/results/agent/agent_runs.csv (cost $0.459, 3556 wclk cycles)
+
+=======================================================
+FINAL REPORT
+=======================================================
+Design:                    async_fifo
+Base coverage (tb.tb_fifo): 91.7%
+Merged coverage (total):   100.0%
+Agent contribution:        +8.3%
+Data failures:             0
+Not hit bins:              0
+Verified bins:             9
+Iterations used:           8
+History (merged%):         ['92%', '92%', '92%', '92%', '92%', '92%', '92%', '100%']
+
+COVERAGE ATTRIBUTION (Option C):
+
+  BIN                                      BASE  AGENT  TOTAL  SOURCE
+  -------------------------------------- ------ ------ ------  ------
+  cp_empty[0]                               932     12    944  BOTH
+  cp_empty[1]                                15    295    310  BOTH
+  cp_full[0]                                940    295   1235  BOTH
+  cp_full[1]                                  7     12     19  BOTH
+  cp_half_empty[0]                          946    307   1253  BOTH
+  cp_half_empty[1]                            1      0      1  BASE
+  cp_half_full[0]                           855    306   1161  BOTH
+  cp_half_full[1]                            92      1     93  BOTH
+  cp_ren[0]                                 411    294    705  BOTH
+  cp_ren[1]                                 536     13    549  BOTH
+  cp_rrst[0]                                  2    278    280  BOTH
+  cp_rrst[1]                                945     29    974  BOTH
+  cp_wen[0]                                 535     37    572  BOTH
+  cp_wen[1]                                 412    270    682  BOTH
+  cp_wrst[0]                                  2     10     12  BOTH
+  cp_wrst[1]                                945    297   1242  BOTH
+  cx_empty_ren[(0,0)]                       400      4    404  BOTH
+  cx_empty_ren[(0,1)]                       532      8    540  BOTH
+  cx_empty_ren[(1,0)]                        11    290    301  BOTH
+  cx_empty_ren[(1,1)]                         4      5      9  BOTH
+  cx_full_empty[(0,0)]                      925     12    937  BOTH
+  cx_full_empty[(0,1)]                       15    283    298  BOTH
+  cx_full_empty[(1,0)]                        7      0      7  BASE
+  cx_full_empty[(1,1)]                        0     12     12  AGENT
+  cx_full_wen[(0,0)]                        530     26    556  BOTH
+  cx_full_wen[(0,1)]                        410    269    679  BOTH
+  cx_full_wen[(1,0)]                          5     11     16  BOTH
+  cx_full_wen[(1,1)]                          2      1      3  BOTH
+  cx_rrst_ren[(0,0)]                          2    273    275  BOTH
+  cx_rrst_ren[(0,1)]                          0      5      5  AGENT
+  cx_rrst_ren[(1,0)]                        409     21    430  BOTH
+  cx_rrst_ren[(1,1)]                        536      8    544  BOTH
+  cx_wrst_wen[(0,0)]                          2      5      7  BOTH
+  cx_wrst_wen[(0,1)]                          0      5      5  AGENT
+  cx_wrst_wen[(1,0)]                        533     32    565  BOTH
+  cx_wrst_wen[(1,1)]                        412    265    677  BOTH
+
+  Summary: BASE=2  AGENT=3  BOTH=31
+  Graph: /Users/krishna/ECE506/coverage_reports/coverage_graph.png

@@ -1,0 +1,132 @@
+rm -f results.xml
+"/Library/Developer/CommandLineTools/usr/bin/make" -f Makefile results.xml
+/opt/homebrew/lib/python3.11/site-packages/cocotb_tools/makefiles/simulators/Makefile.verilator:68: Using MODULE is deprecated, please use COCOTB_TEST_MODULES instead.
+rm -f results.xml
+COCOTB_TEST_MODULES=tb.tb_fifo COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=async_fifo_flat TOPLEVEL_LANG=verilog \
+         sim_build/Vtop  --timing --threads 1 -Wno-WIDTHEXPAND   
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:94   in _embed_init_python              Using Python 3.11.9 interpreter at /opt/homebrew/opt/python@3.11/bin/python3.11
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Verilator version 5.048 2026-04-26
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 5
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /opt/homebrew/lib/python3.11/site-packages/cocotb
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running tb.tb_fifo.test_fifo_coverage (1/1)
+     0.00ns WARNING  py.warnings                        /Users/krishna/ECE506/tb/tb_fifo.py:126: DeprecationWarning: The 'units' argument has been renamed to 'unit'.
+                                                          cocotb.start_soon(Clock(dut.wclk, 10, units="ns").start())
+     0.00ns WARNING  py.warnings                        /Users/krishna/ECE506/tb/tb_fifo.py:127: DeprecationWarning: The 'units' argument has been renamed to 'unit'.
+                                                          cocotb.start_soon(Clock(dut.rclk, 15, units="ns").start())
+  2210.00ns WARNING  py.warnings                        /Users/krishna/ECE506/tb/tb_fifo.py:171: DeprecationWarning: Using `task` directly is preferred to `task.join()` in all situations where the latter could be used.
+                                                          await _read_task.join()
+--- Logging error ---
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.11/3.11.15_1/Frameworks/Python.framework/Versions/3.11/lib/python3.11/logging/__init__.py", line 1110, in emit
+    msg = self.format(record)
+          ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.15_1/Frameworks/Python.framework/Versions/3.11/lib/python3.11/logging/__init__.py", line 953, in format
+    return fmt.format(record)
+           ^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/cocotb/logging.py", line 367, in format
+    lines[0] = prefix + lines[0]
+                        ~~~~~^^^
+IndexError: list index out of range
+Call stack:
+  File "/opt/homebrew/lib/python3.11/site-packages/cocotb/_scheduler.py", line 146, in _sim_react
+    self._event_loop()
+  File "/opt/homebrew/lib/python3.11/site-packages/cocotb/_scheduler.py", line 209, in _event_loop
+    self._resume_task(task, exc)
+  File "/opt/homebrew/lib/python3.11/site-packages/cocotb/_scheduler.py", line 404, in _resume_task
+    trigger = task._advance(exc)
+  File "/opt/homebrew/lib/python3.11/site-packages/cocotb/task.py", line 266, in _advance
+    trigger = self._coro.send(None)
+  File "/Users/krishna/ECE506/tb/tb_fifo.py", line 282, in test_fifo_coverage
+    _sb.report()
+  File "/Users/krishna/ECE506/framework/scoreboard_base.py", line 217, in report
+    no_failures = self.bin_tracker.report()
+  File "/Users/krishna/ECE506/framework/scoreboard_base.py", line 94, in report
+    cocotb.log.info("")
+Message: ''
+Arguments: ()
+  9740.00ns INFO     test                                 BIN                           PASS  FAIL   HIT   DATA%  STATUS
+  9740.00ns INFO     test                                 ------------------------------------------------------------
+  9740.00ns INFO     test                                 cp_empty[0]                      0     0     0       -  NOT HIT
+  9740.00ns INFO     test                                 cp_empty[1]                      0     0     0       -  NOT HIT
+  9740.00ns INFO     test                                 cp_full[0]                       0     0     0       -  NOT HIT
+  9740.00ns INFO     test                                 cp_full[1]                       0     0     0       -  NOT HIT
+  9740.00ns INFO     test                                 cp_half_empty[0]                 0     0     0       -  NOT HIT
+  9740.00ns INFO     test                                 cp_half_empty[1]                 0     0     0       -  NOT HIT
+  9740.00ns INFO     test                                 cp_half_full[0]                  0     0     0       -  NOT HIT
+  9740.00ns INFO     test                                 cp_half_full[1]                  0     0     0       -  NOT HIT
+  9740.00ns INFO     test                                 cp_ren[0]                        0     0     0       -  NOT HIT
+  9740.00ns INFO     test                                 cp_ren[1]                        0     0     0       -  NOT HIT
+  9740.00ns INFO     test                                 cp_rrst[0]                       0     0     0       -  NOT HIT
+  9740.00ns INFO     test                                 cp_rrst[1]                       0     0     0       -  NOT HIT
+  9740.00ns INFO     test                                 cp_wen[0]                        0     0     0       -  NOT HIT
+  9740.00ns INFO     test                                 cp_wen[1]                        0     0     0       -  NOT HIT
+  9740.00ns INFO     test                                 cp_wrst[0]                       0     0     0       -  NOT HIT
+  9740.00ns INFO     test                                 cp_wrst[1]                       0     0     0       -  NOT HIT
+  9740.00ns INFO     test                                 cx_empty_ren[(0,0)]              0     0     0       -  NOT HIT
+  9740.00ns INFO     test                                 cx_empty_ren[(1,0)]              0     0     0       -  NOT HIT
+  9740.00ns INFO     test                                 cx_empty_ren[(1,1)]              0     0     0       -  NOT HIT
+  9740.00ns INFO     test                                 cx_full_empty[(0,0)]             0     0     0       -  NOT HIT
+  9740.00ns INFO     test                                 cx_full_empty[(0,1)]             0     0     0       -  NOT HIT
+  9740.00ns INFO     test                                 cx_full_empty[(1,0)]             0     0     0       -  NOT HIT
+  9740.00ns INFO     test                                 cx_full_empty[(1,1)]             0     0     0       -  NOT HIT
+  9740.00ns INFO     test                                 cx_full_wen[(0,0)]               0     0     0       -  NOT HIT
+  9740.00ns INFO     test                                 cx_full_wen[(0,1)]               0     0     0       -  NOT HIT
+  9740.00ns INFO     test                                 cx_full_wen[(1,0)]               0     0     0       -  NOT HIT
+  9740.00ns INFO     test                                 cx_full_wen[(1,1)]               0     0     0       -  NOT HIT
+  9740.00ns INFO     test                                 cx_rrst_ren[(0,0)]               0     0     0       -  NOT HIT
+  9740.00ns INFO     test                                 cx_rrst_ren[(0,1)]               0     0     0       -  NOT HIT
+  9740.00ns INFO     test                                 cx_rrst_ren[(1,0)]               0     0     0       -  NOT HIT
+  9740.00ns INFO     test                                 cx_rrst_ren[(1,1)]               0     0     0       -  NOT HIT
+  9740.00ns INFO     test                                 cx_wrst_wen[(0,0)]               0     0     0       -  NOT HIT
+  9740.00ns INFO     test                                 cx_wrst_wen[(0,1)]               0     0     0       -  NOT HIT
+  9740.00ns INFO     test                                 cx_wrst_wen[(1,0)]               0     0     0       -  NOT HIT
+  9740.00ns INFO     test                                 cx_wrst_wen[(1,1)]               0     0     0       -  NOT HIT
+  9740.00ns INFO     test                                 cx_empty_ren[(0,1)]            357     0   357    100%  OK
+--- Logging error ---
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.11/3.11.15_1/Frameworks/Python.framework/Versions/3.11/lib/python3.11/logging/__init__.py", line 1110, in emit
+    msg = self.format(record)
+          ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.15_1/Frameworks/Python.framework/Versions/3.11/lib/python3.11/logging/__init__.py", line 953, in format
+    return fmt.format(record)
+           ^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/lib/python3.11/site-packages/cocotb/logging.py", line 367, in format
+    lines[0] = prefix + lines[0]
+                        ~~~~~^^^
+IndexError: list index out of range
+Call stack:
+  File "/opt/homebrew/lib/python3.11/site-packages/cocotb/_scheduler.py", line 146, in _sim_react
+    self._event_loop()
+  File "/opt/homebrew/lib/python3.11/site-packages/cocotb/_scheduler.py", line 209, in _event_loop
+    self._resume_task(task, exc)
+  File "/opt/homebrew/lib/python3.11/site-packages/cocotb/_scheduler.py", line 404, in _resume_task
+    trigger = task._advance(exc)
+  File "/opt/homebrew/lib/python3.11/site-packages/cocotb/task.py", line 266, in _advance
+    trigger = self._coro.send(None)
+  File "/Users/krishna/ECE506/tb/tb_fifo.py", line 282, in test_fifo_coverage
+    _sb.report()
+  File "/Users/krishna/ECE506/framework/scoreboard_base.py", line 217, in report
+    no_failures = self.bin_tracker.report()
+  File "/Users/krishna/ECE506/framework/scoreboard_base.py", line 124, in report
+    cocotb.log.info("")
+Message: ''
+Arguments: ()
+  9740.00ns INFO     test                                 Bins hit:      1/36
+  9740.00ns INFO     test                                 Data failures: 0
+  9740.00ns INFO     test                                 Not hit:       35
+  9740.00ns WARNING  test                                 NOT HIT bins: ['cp_empty[0]', 'cp_empty[1]', 'cp_full[0]', 'cp_full[1]', 'cp_half_empty[0]', 'cp_half_empty[1]', 'cp_half_full[0]', 'cp_half_full[1]', 'cp_ren[0]', 'cp_ren[1]', 'cp_rrst[0]', 'cp_rrst[1]', 'cp_wen[0]', 'cp_wen[1]', 'cp_wrst[0]', 'cp_wrst[1]', 'cx_empty_ren[(0,0)]', 'cx_empty_ren[(1,0)]', 'cx_empty_ren[(1,1)]', 'cx_full_empty[(0,0)]', 'cx_full_empty[(0,1)]', 'cx_full_empty[(1,0)]', 'cx_full_empty[(1,1)]', 'cx_full_wen[(0,0)]', 'cx_full_wen[(0,1)]', 'cx_full_wen[(1,0)]', 'cx_full_wen[(1,1)]', 'cx_rrst_ren[(0,0)]', 'cx_rrst_ren[(0,1)]', 'cx_rrst_ren[(1,0)]', 'cx_rrst_ren[(1,1)]', 'cx_wrst_wen[(0,0)]', 'cx_wrst_wen[(0,1)]', 'cx_wrst_wen[(1,0)]', 'cx_wrst_wen[(1,1)]']
+  9740.00ns INFO     test                               SCOREBOARD PASS: 357 checks, 0 errors
+  9740.00ns INFO     test                               Passive scoreboard exported: coverage_reports/scoreboard_passive.yml
+Coverage note: '>' not supported between instances of 'collections.OrderedDict' and 'int'
+  9740.00ns INFO     cocotb.regression                  tb.tb_fifo.test_fifo_coverage passed
+  9740.00ns INFO     cocotb.regression                  ***************************************************************************************
+                                                        ** TEST                           STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***************************************************************************************
+                                                        ** tb.tb_fifo.test_fifo_coverage   PASS        9740.00           0.05     197385.69  **
+                                                        ***************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                9740.00           0.05     190607.48  **
+                                                        ***************************************************************************************
+- :0: Verilog $finish
