@@ -6,6 +6,11 @@ from cocotb.triggers import RisingEdge, ReadOnly, ClockCycles, NextTimeStep, Eve
 from cocotb_coverage.coverage import CoverPoint, CoverCross, coverage_db
 from tb.fifo_scoreboard import FIFOScoreboard
 
+LEN_SCALE = max(1, int(os.environ.get("LEN_SCALE", "1")))
+RAND_RST = os.environ.get("RAND_RST", "0") in ("1", "both")
+RST_BOTH = os.environ.get("RAND_RST", "0") == "both"
+RST_PROB = float(os.environ.get("RST_PROB", "0.02"))
+
 @CoverPoint("top.cp_full",
     xf=lambda dut: int(dut.full.value), bins=[0, 1])
 @CoverPoint("top.cp_empty",
@@ -35,10 +40,28 @@ from tb.fifo_scoreboard import FIFOScoreboard
 async def sample_coverage(dut):
     pass
 
+def _wrst(dut, v):
+    dut.w_rst_n.value = v
+    if RST_BOTH:
+        dut.r_rst_n.value = v
+
+
 async def _drive_wclk_writes(dut):
     """PHASE 1 write half — wclk domain (200 iterations, as before)."""
-    for _ in range(200):
+    n = 200 * LEN_SCALE
+    w_rst_left = 0
+    for i in range(n):
         await RisingEdge(dut.wclk)
+        if RAND_RST:
+            if w_rst_left > 0:
+                w_rst_left -= 1
+                if w_rst_left == 0:
+                    _wrst(dut, 1)
+            elif i < n - 1 and random.random() < RST_PROB:
+                _wrst(dut, 0)
+                w_rst_left = random.randint(2 if RST_BOTH else 1, 3)
+            if i == n - 1:
+                _wrst(dut, 1)
         dut.w_en.value    = 1 if random.random() > 0.4 else 0
         dut.data_in.value = random.randint(0, 255)
         await ReadOnly()
@@ -67,11 +90,22 @@ async def _drive_rclk_reads(dut, stop):
     must set `stop` and then await this task's completion (e.g. via
     `task.join()`) before proceeding, since the final write only
     happens on the next rclk edge after `stop` is set."""
+    r_rst_left = 0
     while True:
         await RisingEdge(dut.rclk)
         if stop.is_set():
+            if RAND_RST:
+                dut.r_rst_n.value = 1
             dut.r_en.value = 0
             return
+        if RAND_RST and not RST_BOTH:
+            if r_rst_left > 0:
+                r_rst_left -= 1
+                if r_rst_left == 0:
+                    dut.r_rst_n.value = 1
+            elif random.random() < RST_PROB:
+                dut.r_rst_n.value = 0
+                r_rst_left = random.randint(1, 3)
         dut.r_en.value = 1 if random.random() > 0.5 else 0
 
 
