@@ -18,4 +18,4 @@ coverpoint_names:
   - top.cx_full_empty
   - top.cx_wrst_wen
   - top.cx_rrst_ren
-depth: 16
+depth: 256
