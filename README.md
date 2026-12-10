@@ -11,7 +11,7 @@ The agent runs a cocotb testbench on the RTL in Verilator, reads the real covera
 
 - Final report: [docs/ECE506_Final_Report.pdf](docs/ECE506_Final_Report.pdf)
 - Proposal: [docs/ECE506_Proposal_Vedantam.pdf](docs/ECE506_Proposal_Vedantam.pdf)
-- Recording link :
+- Recording link : https://drive.google.com/drive/u/0/folders/1QtyuMJZJGpvJ1GF4dU2gPi9YYpFJ3BfH
 
 ## Results
 
